@@ -392,6 +392,39 @@
                 transition: background-color 0.3s, color 0.3s;
             }
 
+
+            /* Auto-next toggle button */
+            .auto-next-btn {
+                padding: 8px 14px;
+                font-size: 0.9rem;
+                border-radius: 12px;
+                border: 1px solid var(--color-border);
+                background-color: var(--color-background);
+                color: var(--color-text);
+                cursor: pointer;
+                font-weight: 600;
+                transition: all 0.2s ease-in-out;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+            }
+            .auto-next-btn.active {
+                background-color: var(--color-secondary);
+                border-color: #7bc6b9;
+                color: #2c3e50;
+            }
+            .dark-mode .auto-next-btn {
+                background-color: #2c3e50;
+                color: #ecf0f1;
+            }
+            .dark-mode .auto-next-btn.active {
+                background-color: var(--color-secondary);
+                color: #1e272e;
+            }
+            .font-size-control {
+                flex-wrap: wrap;
+            }
+
             /* --- Home Screen (Filtering) --- */
             .filter-group {
                 margin-bottom: 20px;
@@ -874,6 +907,8 @@
                     margin-top: 10px;
                 }
 
+                
+
                 /* V9 MOBILE FIX: 在手機上調整開始按鈕大小 */
                 #start-btn {
                     font-size: 1.2rem;
@@ -899,6 +934,10 @@
             
                 </h1>
                 <div class="font-size-control">
+                    <!-- Auto-Next Toggle Button -->
+                    <button id="auto-next-toggle-btn" class="auto-next-btn" onclick="toggleAutoNext()" title="作答後自動切換至下一題（間隔 2 秒）">
+                        ⏱️ 自動切題：關
+                    </button>
                     <!-- NEW: Theme Toggle Button (Left of size control) -->
                     <button id="theme-toggle-btn" class="btn btn-primary" onclick="toggleTheme()" style="padding: 8px 15px; font-size: 1.1rem; box-shadow: none; border: 1px solid var(--color-border);">
                     🌙 <!-- Default icon - will be updated by JS -->
@@ -9989,6 +10028,36 @@
             // 儲存使用者答案 { questionIndex: 'A' }
             let currentQuestionIndex = 0;
             let totalQuestions = 0;
+            let isAutoNextEnabled = false;
+            let autoNextTimer = null;
+
+            function clearAutoNextTimer() {
+                if (autoNextTimer) {
+                    clearTimeout(autoNextTimer);
+                    autoNextTimer = null;
+                }
+            }
+
+            function toggleAutoNext() {
+                isAutoNextEnabled = !isAutoNextEnabled;
+                localStorage.setItem('autoNextEnabled', isAutoNextEnabled ? 'true' : 'false');
+                updateAutoNextButtonUI();
+                if (!isAutoNextEnabled) {
+                    clearAutoNextTimer();
+                }
+            }
+
+            function updateAutoNextButtonUI() {
+                const btn = document.getElementById('auto-next-toggle-btn');
+                if (!btn) return;
+                if (isAutoNextEnabled) {
+                    btn.classList.add('active');
+                    btn.innerHTML = '⏱️ 自動切題：開 (2秒)';
+                } else {
+                    btn.classList.remove('active');
+                    btn.innerHTML = '⏱️ 自動切題：關';
+                }
+            }
 
             // --- III. 核心功能 (Core Functions) ---
 
@@ -10271,6 +10340,17 @@
 
                 // 4. 更新導航
                 updateNavigationButtons();
+
+                // 5. 若開啟自動切題，2 秒後自動切換到下一題
+                clearAutoNextTimer();
+                if (isAutoNextEnabled && currentQuestionIndex < currentQuiz.length - 1) {
+                    autoNextTimer = setTimeout(() => {
+                        autoNextTimer = null;
+                        if (isAutoNextEnabled && currentQuestionIndex < currentQuiz.length - 1) {
+                            navigateQuiz(1);
+                        }
+                    }, 2000);
+                }
             }
 
             /** V8 NEW: 渲染即時反饋區域 */
@@ -10362,6 +10442,7 @@
 
             /** 導航至上一題或下一題 */
             function navigateQuiz(direction) {
+                clearAutoNextTimer();
                 const newIndex = currentQuestionIndex + direction;
                 if (newIndex >= 0 && newIndex < currentQuiz.length) {
                     currentQuestionIndex = newIndex;
@@ -10376,6 +10457,7 @@
 
             /** 提交測驗並計算結果 (現在只用於切換到結果畫面) */
             function submitQuiz() {
+                clearAutoNextTimer();
                 // 由於採用即時反饋，這裡無需額外儲存答案
 
                 const total = currentQuiz.length;
@@ -10535,6 +10617,10 @@
                 }
                 // 首次載入或更新按鈕圖示
                 updateButtonColors();
+
+                // 2.5 載入自動切題設定
+                isAutoNextEnabled = localStorage.getItem('autoNextEnabled') === 'true';
+                updateAutoNextButtonUI();
 
                 // 3. 渲染過濾器
                 renderChapterFilters();
