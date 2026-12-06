@@ -3,79 +3,28 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <!-- 標題已修改為：TIMS初階行銷企劃_題庫訓練 -->
         <title>TIMS初階行銷企劃_題庫訓練</title>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-        <!-- Load Firebase (Required by guidelines, although this app is local-storage based) -->
-        <script type="module">
-            import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-            import {getAuth, signInAnonymously, signInWithCustomToken} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-            import {getFirestore} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-            // Use global variables provided by the environment
-            const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-            const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-            // 修正: 確保這裡使用的是 __initial_auth_token，而不是變數本身
-            const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
-
-            if (firebaseConfig) {
-                const app = initializeApp(firebaseConfig);
-                window.db = getFirestore(app);
-                window.auth = getAuth(app);
-
-                async function authenticate() {
-                    try {
-                        if (initialAuthToken) {
-                            await signInWithCustomToken(window.auth, initialAuthToken);
-                        } else {
-                            await signInAnonymously(window.auth);
-                        }
-                        console.log("Firebase Auth successful. User ID:", window.auth.currentUser?.uid || 'Anonymous');
-                    } catch (error) {
-                        console.error("Firebase authentication failed:", error);
-                    }
-                }
-                authenticate();
-            } else {
-                console.warn("Firebase config not available. Running in local mode.");
-            }
-        </script>
         <style>
-            /* --- Macaron Colors Palette and Typography (調整為更活潑的色調) --- */
             :root {
-                /* Light Mode Defaults */
                 --color-primary: #FFB7C5;
-                /* Vibrant Pink (主色調) */
                 --color-secondary: #A9E4D9;
-                /* Brighter Mint Green (輔助色調) */
                 --color-background: #F7FBFD;
-                /* Very Light Blue-White (背景色) */
                 --color-text: #2c3e50;
-                /* Darker Blue Text for contrast */
                 --color-text-light: #7f8c8d;
                 --color-container-bg: white;
                 --color-internal-bg: var(--color-yellow);
                 --color-input-bg: white;
                 --color-correct: #83E8C1;
-                /* Brighter Success Green (用於高分鼓勵區) */
                 --color-incorrect: #FF99A4;
-                /* Brighter Error Red/Pink (用於低分鼓勵區) */
                 --color-yellow: #FFECB3;
-                /* Brighter Pale Yellow */
                 --color-blue: #B3D4FF;
-                /* Brighter Pale Blue */
                 --color-purple: #D0B3FF;
-                /* Brighter Pale Purple */
                 --color-light-correct: #E8FBF5;
-                /* Very Light Mint Green */
                 --color-light-incorrect: #FFE8EB;
-                /* Very Light Pink */
                 --color-border: #eee;
                 --color-green-text: #28a745;
-                /* 標準綠色 (Light Mode) */
                 --color-red-text: #dc3545;
-                /* 標準紅色 (Light Mode) */
-                /* Font Sizes for adjustment */
                 --font-s: 0.9rem;
                 --font-m: 1rem;
                 --font-l: 1.15rem;
@@ -84,37 +33,22 @@
                 --current-font-size: var(--font-m);
             }
 
-            /* --- Dark Mode Styles --- */
             body.dark-mode {
-                /* Base Colors */
                 --color-primary: #FFB7C5;
-                /* Vibrant Pink (Still bright) */
                 --color-secondary: #79a8a0;
-                /* Deeper Mint Green */
                 --color-background: #1e272e;
-                /* Dark Blue-Gray */
                 --color-text: #ecf0f1;
-                /* Light Gray Text */
                 --color-text-light: #bdc3c7;
-                /* Slightly darker light text */
                 --color-container-bg: #2c3e50;
-                /* Darker container */
                 --color-internal-bg: #34495e;
-                /* Dark blue/gray internal components */
                 --color-input-bg: #2c3e50;
                 --color-yellow: #a7884c;
-                /* Darker Pale Yellow */
                 --color-blue: #5375a0;
-                /* Darker Pale Blue */
                 --color-light-correct: #4b6d63;
-                /* Darker Mint */
                 --color-light-incorrect: #6d424b;
-                /* Darker Pink */
                 --color-border: #4a637d;
                 --color-green-text: #83E8C1;
-                /* 亮綠色 (Dark Mode) */
                 --color-red-text: #FF99A4;
-                /* 亮紅色 (Dark Mode) */
             }
 
             body {
@@ -123,7 +57,7 @@
                 color: var(--color-text);
                 margin: 0;
                 padding: 0;
-                min-height: 10vh;
+                min-height: 100vh;
                 display: flex;
                 justify-content: center;
                 align-items: flex-start;
@@ -131,15 +65,13 @@
                 transition: background-color 0.3s, color 0.3s;
             }
 
-            /* Main container styling (增加陰影深度) */
             .container {
                 width: 95%;
-                max-width: 800px;
+                max-width: 820px;
                 background-color: var(--color-container-bg);
                 padding: 30px;
                 border-radius: 25px;
                 box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
-                /* 更深的陰影 */
                 margin-bottom: 30px;
                 position: relative;
                 transition: background-color 0.3s, box-shadow 0.3s;
@@ -149,7 +81,6 @@
                 box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
             }
 
-            /* --- Global Elements & Typography --- */
             h1, h2 {
                 font-weight: 700;
                 color: var(--color-text);
@@ -157,32 +88,22 @@
                 margin-bottom: 20px;
             }
 
-            /* 調整主要標題樣式使其更醒目 */
             .main-title {
                 font-size: 2rem;
-                /* 增大字體 */
                 color: var(--color-text);
-                /* 使用深色文字 */
                 text-align: center;
                 margin: 0 0 20px 0;
-                /* 調整上下間距 */
+                padding-bottom: 10px;
                 border-bottom: 3px solid var(--color-primary);
-                /* 底部加上線條 */
                 text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
-                /* 輕微文字陰影 */
             }
 
-            /* 確保 Logo 在手機上也能良好對齊 */
             .main-title img {
                 max-width: 40px;
                 height: auto;
                 object-fit: contain;
-                border-radius: 0;
-                box-shadow: none;
-                border: none;
             }
 
-            /* Apply adjustable font size to relevant text elements */
             .adjustable-text {
                 font-size: var(--current-font-size);
                 line-height: 1.6;
@@ -192,7 +113,7 @@
                 font-size: var(--current-font-size);
             }
 
-            /* --- Buttons (調整陰影和懸停效果，增加立體感) --- */
+            /* --- Buttons --- */
             .btn {
                 padding: 12px 25px;
                 border: none;
@@ -201,65 +122,61 @@
                 font-weight: 600;
                 transition: all 0.2s ease-in-out;
                 box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
-                /* 更深的按鈕陰影 */
                 text-align: center;
                 color: var(--color-text);
-                /* Ensure dark text on default light button */
             }
 
             .dark-mode .btn {
                 color: #1e272e;
-                /* Dark text on light button in dark mode */
                 box-shadow: 0 6px 0 rgba(255, 255, 255, 0.1);
             }
 
             .btn-primary {
                 background-color: var(--color-secondary);
                 border: 1px solid #7bc6b9;
-                /* 新增邊框 */
             }
 
             .btn-primary:hover {
                 background-color: #87d3c5;
                 box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1);
                 transform: translateY(3px);
-                /* 更有彈性的按壓效果 */
             }
 
-            /* V9 START: 調整開始訓練按鈕的字體和圖示大小 */
             #start-btn {
-                font-size: 1.4rem;
-                /* 放大字體 */
-                padding: 18px 30px;
-                /* 增大按鈕點擊區域 */
+                font-size: 1.35rem;
+                padding: 16px 26px;
                 font-weight: 700;
-                /* 加粗 */
                 background-color: var(--color-primary);
-                /* 使用主色調使其更突出 */
                 border: 2px solid #e89fb0;
-                box-shadow: 0 8px 0 rgba(255, 183, 197, 0.8);
-                /* 更深的陰影 */
+                box-shadow: 0 7px 0 rgba(255, 183, 197, 0.8);
                 color: var(--color-text);
-                /* 確保文字顏色清晰 */
             }
 
             #start-btn:hover {
                 background-color: #f7a9bb;
-                box-shadow: 0 4px 0 rgba(255, 183, 197, 0.6);
+                box-shadow: 0 3px 0 rgba(255, 183, 197, 0.6);
                 transform: translateY(4px);
             }
 
-            #start-btn > span {
-                font-size: 1.6em;
-                /* 放大圖示 */
-                transform: translateY(2px);
-                /* 輕微向下調整以對齊文字 */
+            #wrong-start-btn {
+                font-size: 1.25rem;
+                padding: 16px 24px;
+                font-weight: 700;
+                background-color: #FFD1D8;
+                border: 2px solid #ff8fa0;
+                box-shadow: 0 7px 0 rgba(255, 143, 160, 0.65);
+                color: var(--color-text);
             }
 
-            /* V9 END */
-            .dark-mode .btn-primary {
-                background-color: var(--color-secondary);
-                border: 1px solid #5c7e9f;
+            #wrong-start-btn:hover:not(:disabled) {
+                background-color: #ffbec8;
+                box-shadow: 0 3px 0 rgba(255, 143, 160, 0.5);
+                transform: translateY(4px);
+            }
+
+            .dark-mode #wrong-start-btn {
+                background-color: #ff99a4;
+                color: #1e272e;
             }
 
             .btn-nav {
@@ -268,7 +185,6 @@
                 background-color: var(--color-blue);
                 border: 1px solid #85aee8;
                 color: var(--color-text);
-                /* Light mode text */
             }
 
             .btn-nav:hover {
@@ -277,44 +193,29 @@
                 transform: translateY(3px);
             }
 
-            /* --- 修正 Dark Mode 下的導航按鈕樣式 --- */
             .dark-mode .btn-nav {
-                /* 使用更亮的輔助色調，提高對比度 */
                 background-color: #ecf0f1;
-                /* 亮白色/淺灰色 */
-                /* 使用主色調邊框，使其突出 */
                 border: 2px solid var(--color-primary);
                 color: #1e272e;
-                /* 修正: 在亮色背景上使用極深色文字，確保可讀性 */
-                /* 調整陰影以匹配暗色系 */
                 box-shadow: 0 6px 0 var(--color-primary);
             }
 
             .dark-mode .btn-nav:hover {
                 background-color: #bdc3c7;
-                /* 懸停時略微變暗 */
                 box-shadow: 0 3px 0 var(--color-primary);
                 color: #1e272e;
-                /* 確保懸停時也是深色文字 */
             }
 
-            /* --- 修正結束 --- */
-            /* --- 新增/調整 交卷按鈕樣式 --- */
             .btn-submit {
-                /* 使用更深的粉色/主色調，使其在導航中突出 */
                 background-color: var(--color-primary);
                 font-size: 1.1rem;
                 font-weight: 700;
-                /* 加粗字體 */
                 box-shadow: 0 6px 0 rgba(255, 183, 197, 0.6);
-                /* 專屬的按鈕陰影 */
                 border: 1px solid #e89fb0;
-                /* 讓圖示和文字對齊 */
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 gap: 8px;
-                /* 圖示與文字間距 */
             }
 
             .btn-submit:hover {
@@ -323,57 +224,45 @@
                 transform: translateY(3px);
             }
 
-            .dark-mode .btn-submit {
-                background-color: var(--color-primary);
-                border: 1px solid #e89fb0;
-            }
-
-            /* --- 結束 交卷按鈕樣式調整 --- */
             .btn:disabled {
-                background-color: #ccc;
+                background-color: #ccc !important;
+                border-color: #bbb !important;
+                color: #777 !important;
                 cursor: not-allowed;
-                box-shadow: none;
-                transform: none;
+                box-shadow: none !important;
+                transform: none !important;
             }
 
-            /* Dark Mode Disabled Button (修正對比度) */
             .dark-mode .btn:disabled {
-                background-color: #5375a0;
-                /* Darker blue shade */
-                color: #bdc3c7;
-                /* Light text */
-                border: 1px solid #4a637d;
+                background-color: #465c73 !important;
+                color: #95a5a6 !important;
+                border-color: #4a637d !important;
             }
 
-            /* --- Header and Font Size Control --- */
+            /* --- Header and Controls --- */
             .header {
                 flex-direction: column;
                 align-items: stretch;
-                margin-bottom: 30px;
+                margin-bottom: 25px;
             }
 
-            /* 字體控制背景色已改為白色 */
             .font-size-control {
                 display: flex;
                 align-items: center;
                 justify-content: flex-end;
-                /* 將字體控制移到右側 */
+                flex-wrap: wrap;
                 gap: 10px;
                 padding: 8px 15px;
                 border-radius: 15px;
                 background-color: var(--color-container-bg);
-                /* Use container bg variable */
                 box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-                margin-top: 15px;
-                /* 標題下方留空 */
+                margin-top: 10px;
                 border: 1px solid var(--color-border);
-                /* 增加輕微邊框使其與背景區分 */
                 transition: background-color 0.3s, border-color 0.3s;
             }
 
             .dark-mode .font-size-control {
                 background-color: #34495e;
-                /* Darker internal component bg */
             }
 
             .font-size-control label {
@@ -389,11 +278,8 @@
                 padding: 5px;
                 border-radius: 8px;
                 cursor: pointer;
-                transition: background-color 0.3s, color 0.3s;
             }
 
-
-            /* Auto-next toggle button */
             .auto-next-btn {
                 padding: 8px 14px;
                 font-size: 0.9rem;
@@ -408,24 +294,116 @@
                 align-items: center;
                 gap: 6px;
             }
+
             .auto-next-btn.active {
                 background-color: var(--color-secondary);
                 border-color: #7bc6b9;
                 color: #2c3e50;
             }
+
             .dark-mode .auto-next-btn {
                 background-color: #2c3e50;
                 color: #ecf0f1;
             }
+
             .dark-mode .auto-next-btn.active {
                 background-color: var(--color-secondary);
                 color: #1e272e;
             }
-            .font-size-control {
-                flex-wrap: wrap;
+
+            /* --- Overall Progress Dashboard --- */
+            .progress-dashboard {
+                background: linear-gradient(135deg, rgba(169, 228, 217, 0.28), rgba(255, 183, 197, 0.25));
+                border: 2px solid var(--color-secondary);
+                border-radius: 18px;
+                padding: 18px 20px;
+                margin-bottom: 22px;
+                transition: background-color 0.3s;
             }
 
-            /* --- Home Screen (Filtering) --- */
+            .dark-mode .progress-dashboard {
+                background: rgba(52, 73, 94, 0.85);
+                border-color: #5c7e9f;
+            }
+
+            .progress-header-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-bottom: 10px;
+            }
+
+            .progress-title {
+                font-weight: 700;
+                font-size: 1.05rem;
+                color: var(--color-text);
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .progress-stats-badges {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
+            .stat-badge {
+                padding: 4px 10px;
+                border-radius: 999px;
+                font-size: 0.85rem;
+                font-weight: 700;
+                background-color: var(--color-container-bg);
+                border: 1px solid var(--color-border);
+                color: var(--color-text);
+            }
+
+            .stat-badge.wrong-badge {
+                background-color: var(--color-light-incorrect);
+                border-color: var(--color-incorrect);
+                color: var(--color-red-text);
+            }
+
+            .overall-bar-bg {
+                width: 100%;
+                height: 14px;
+                background-color: rgba(0, 0, 0, 0.08);
+                border-radius: 999px;
+                overflow: hidden;
+            }
+
+            .dark-mode .overall-bar-bg {
+                background-color: rgba(255, 255, 255, 0.12);
+            }
+
+            .overall-bar-fill {
+                height: 100%;
+                background: linear-gradient(90deg, #6bd4be, #4db8a3);
+                border-radius: 999px;
+                transition: width 0.4s ease;
+                width: 0%;
+            }
+
+            .reset-progress-link {
+                background: none;
+                border: 1px solid var(--color-border);
+                color: var(--color-text-light);
+                font-size: 0.8rem;
+                padding: 4px 10px;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+
+            .reset-progress-link:hover {
+                border-color: var(--color-red-text);
+                color: var(--color-red-text);
+            }
+
+            /* --- Home Screen (Filtering & Chapter Progress) --- */
             .filter-group {
                 margin-bottom: 20px;
                 padding: 20px;
@@ -439,50 +417,155 @@
                 border: 1px solid var(--color-border);
             }
 
-            /* 章節選擇 (CH1-CH10): 固定 3 欄等寬佈局，避免重疊 */
-            #chapter-filters.filter-options {
-                display: grid;
-                /* 保持 3 欄，並將 gap 增加到 30px */
-                grid-template-columns: repeat(3, 1fr);
-                /* 固定 3 欄 */
-                gap: 30px;
-                /* V19: 增大網格間距，避免黏在一起 */
+            .filter-group-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 14px;
+                flex-wrap: wrap;
+                gap: 8px;
             }
 
-            /* 題目領域 (理論題/實務題): 專屬布局，平均分散 */
+            .quick-select-btns {
+                display: flex;
+                gap: 8px;
+            }
+
+            .mini-action-btn {
+                padding: 4px 10px;
+                font-size: 0.82rem;
+                border-radius: 8px;
+                border: 1px solid var(--color-border);
+                background-color: var(--color-container-bg);
+                color: var(--color-text);
+                cursor: pointer;
+                font-weight: 600;
+            }
+
+            .mini-action-btn:hover {
+                background-color: var(--color-secondary);
+                color: #1e272e;
+            }
+
+            #chapter-filters.filter-options {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+
             #topic-filters.filter-options {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
-                /* 固定 2 欄等寬 */
-                gap: 30px;
-                /* 增大兩個框框之間的間距 */
-                padding: 0 40px;
-                /* 左右增加內邊距，使按鈕從中間向兩側擴散 */
+                gap: 20px;
+                padding: 0 20px;
             }
 
-            /* --- CHECKBOX VISUAL STYLES (NEW COLORS) --- */
-            /* V22: 進一步調整 padding 讓框框左右寬度看起來更小 */
+            /* Chapter Card Label with Completion Progress */
+            .chapter-card-label {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding: 10px 14px;
+                background-color: var(--color-input-bg);
+                border: 2px solid #cccccc;
+                color: var(--color-text);
+                border-radius: 12px;
+                cursor: pointer;
+                transition: all 0.2s;
+                user-select: none;
+            }
+
+            .chapter-card-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 6px;
+                margin-bottom: 6px;
+            }
+
+            .chapter-name-text {
+                font-weight: 700;
+                font-size: 0.98rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .chapter-pct-badge {
+                font-size: 0.8rem;
+                font-weight: 700;
+                padding: 2px 7px;
+                border-radius: 8px;
+                background-color: rgba(0, 0, 0, 0.06);
+                color: var(--color-text-light);
+                white-space: nowrap;
+            }
+
+            .chapter-pct-badge.completed {
+                background-color: var(--color-correct);
+                color: #1e272e;
+            }
+
+            .chapter-progress-bar-bg {
+                width: 100%;
+                height: 7px;
+                background-color: rgba(0, 0, 0, 0.08);
+                border-radius: 999px;
+                overflow: hidden;
+                margin-bottom: 5px;
+            }
+
+            .dark-mode .chapter-progress-bar-bg {
+                background-color: rgba(255, 255, 255, 0.14);
+            }
+
+            .chapter-progress-bar-fill {
+                height: 100%;
+                background-color: #56c2ac;
+                border-radius: 999px;
+                transition: width 0.35s ease;
+            }
+
+            .chapter-card-meta {
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.78rem;
+                color: var(--color-text-light);
+            }
+
+            .chapter-wrong-tag {
+                color: var(--color-red-text);
+                font-weight: 700;
+            }
+
+            input[type="checkbox"]:checked + .chapter-card-label {
+                background-color: #FFF0F3;
+                border-color: #e89fb0;
+                box-shadow: 0 0 10px rgba(255, 183, 197, 0.85);
+            }
+
+            .dark-mode .chapter-card-label {
+                background-color: #2c3e50;
+                border-color: #5c7e9f;
+                color: var(--color-text);
+            }
+
+            .dark-mode input[type="checkbox"]:checked + .chapter-card-label {
+                background-color: #463842;
+                border-color: var(--color-primary);
+            }
+
+            /* Topic Checkbox Label */
             .checkbox-label {
                 display: flex;
-                /* 使用 flex 佈局 */
                 align-items: center;
-                /* 垂直居中 */
                 justify-content: center;
-                /* 水平居中 */
-                /* V25: 減少垂直 padding 和水平 padding，讓框框更小 */
-                padding: 4px 2px;
-                /* 最小化垂直和水平內邊距 */
-                min-height: 35px;
-                /* 縮小最小高度 */
+                padding: 8px 6px;
+                min-height: 40px;
                 width: 100%;
-                /* 讓它佔滿 grid cell */
-                /* 關鍵修正 V17: 嚴格禁止文字換行並隱藏溢出 */
                 white-space: nowrap;
-                /* 不讓文字換行 */
                 overflow: hidden;
-                /* 隱藏溢出的文字 */
                 text-overflow: ellipsis;
-                /* 溢出時顯示省略號 */
                 background-color: var(--color-input-bg);
                 border: 2px solid #cccccc;
                 color: var(--color-text-light);
@@ -496,10 +579,8 @@
             input[type="checkbox"]:checked + .checkbox-label {
                 background-color: var(--color-primary);
                 border-color: #e89fb0;
-                /* Use a darker pink for a sharp outline */
                 color: var(--color-text);
                 box-shadow: 0 0 10px rgba(255, 183, 197, 0.9);
-                /* Brighter glow */
             }
 
             .dark-mode .checkbox-label {
@@ -510,7 +591,6 @@
 
             .dark-mode input[type="checkbox"]:checked + .checkbox-label {
                 color: #1e272e;
-                /* Dark text on light button */
             }
 
             input[type="checkbox"] {
@@ -518,26 +598,55 @@
             }
 
             .training-info {
-                padding: 15px;
+                padding: 14px;
                 background-color: var(--color-blue);
                 border-radius: 15px;
                 font-weight: 600;
                 text-align: center;
-                margin-top: 20px;
-                /* 增加一個小陰影 */
+                margin-top: 15px;
                 box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
                 transition: background-color 0.3s;
+            }
+
+            .home-action-buttons {
+                display: grid;
+                grid-template-columns: 1.2fr 1fr;
+                gap: 15px;
+                margin-top: 22px;
             }
 
             /* --- Quiz Screen --- */
             .quiz-header {
                 display: flex;
-                justify-content: center;
+                justify-content: space-between;
                 align-items: center;
-                margin-bottom: 20px;
-                padding: 10px 0;
-                border-bottom: 2px solid var(--color-primary);
-                min-height: 10px;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-bottom: 18px;
+                padding: 10px 14px;
+                border-radius: 14px;
+                background-color: var(--color-background);
+                border: 2px solid var(--color-primary);
+            }
+
+            .quiz-mode-badge {
+                font-weight: 700;
+                font-size: 0.95rem;
+                padding: 4px 12px;
+                border-radius: 999px;
+                background-color: var(--color-primary);
+                color: #1e272e;
+            }
+
+            .quiz-mode-badge.wrong-mode {
+                background-color: #ff99a4;
+                color: #1e272e;
+            }
+
+            .quiz-progress-text {
+                font-weight: 700;
+                font-size: 1rem;
+                color: var(--color-text);
             }
 
             .quiz-card {
@@ -549,13 +658,36 @@
                 transition: background-color 0.3s;
             }
 
-            .dark-mode .quiz-card {
-                background-color: var(--color-internal-bg);
-                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            .question-meta-tag {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 0.85rem;
+                font-weight: 600;
+                padding: 4px 10px;
+                border-radius: 8px;
+                background-color: rgba(255, 255, 255, 0.65);
+                color: #2c3e50;
+                margin-bottom: 12px;
+            }
+
+            .dark-mode .question-meta-tag {
+                background-color: rgba(0, 0, 0, 0.25);
+                color: #ecf0f1;
+            }
+
+            .wrong-count-pill {
+                background-color: var(--color-light-incorrect);
+                color: var(--color-red-text);
+                padding: 2px 8px;
+                border-radius: 999px;
+                font-size: 0.8rem;
+                font-weight: 700;
             }
 
             .question-text {
                 font-weight: 600;
+                margin-top: 0;
                 margin-bottom: 20px;
             }
 
@@ -593,22 +725,17 @@
                 background-color: #3f5973;
             }
 
-            /* 讓選中的選項有獨立的樣式 */
             input[type="radio"]:checked + .option-label {
                 background-color: var(--color-secondary);
                 border-color: #7bc6b9;
-                /* Use a darker mint for a sharp outline */
                 font-weight: 700;
                 box-shadow: 0 0 8px rgba(169, 228, 217, 0.9);
-                /* Brighter glow */
             }
 
-            /* NEW: Highlight WRONG option after grading (粉紅色底) */
             .option-label.wrong-highlight {
                 background-color: var(--color-light-incorrect) !important;
                 border-color: var(--color-incorrect) !important;
                 color: var(--color-red-text) !important;
-                /* 確保文字是紅色的 */
                 font-weight: 700 !important;
                 box-shadow: 0 0 10px rgba(255, 153, 164, 0.9);
             }
@@ -621,10 +748,8 @@
 
             .dark-mode input[type="radio"]:checked + .option-label {
                 color: #1e272e;
-                /* Dark text on light button */
             }
 
-            /* NEW: Highlight correct option after grading (綠色底) */
             .option-label.correct-highlight {
                 background-color: var(--color-correct) !important;
                 border-color: #5ccb99 !important;
@@ -639,10 +764,9 @@
                 color: #1e272e !important;
             }
 
-            /* NEW: Disabled radio button styling */
             input[type="radio"]:disabled + .option-label {
                 cursor: default;
-                opacity: 0.8;
+                opacity: 0.85;
             }
 
             input[type="radio"] {
@@ -657,23 +781,18 @@
                 margin-top: 30px;
             }
 
-            /* 讓上一題/下一題按鈕只佔用中間的空間 */
             .quiz-navigation #prev-btn, .quiz-navigation #next-btn {
                 flex-grow: 1;
                 max-width: 35%;
-                /* 限制最大寬度 */
             }
 
-            /* 讓交卷按鈕在右側突出，佔用更大比例 */
             .quiz-navigation #submit-btn {
                 flex-grow: 1.5;
-                /* 讓它比導航按鈕佔用更大的空間 */
                 max-width: 40%;
                 padding: 15px 30px;
-                /* 增大點擊區域 */
             }
 
-            /* --- Immediate Feedback Styles (V8 新增) --- */
+            /* --- Immediate Feedback Styles --- */
             #feedback-area {
                 min-height: 50px;
             }
@@ -711,6 +830,8 @@
                 margin-bottom: 5px;
                 display: flex;
                 align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
                 gap: 10px;
             }
 
@@ -735,29 +856,13 @@
                 font-size: var(--font-l);
                 font-weight: 700;
                 box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-                transition: background-color 0.3s;
             }
 
-            .encouragement.level-1 {
-                background-color: var(--color-light-incorrect);
-            }
+            .encouragement.level-1 { background-color: var(--color-light-incorrect); }
+            .encouragement.level-2 { background-color: var(--color-primary); }
+            .encouragement.level-3 { background-color: var(--color-light-correct); }
+            .dark-mode .encouragement.level-2 { color: #1e272e; }
 
-            /* 0-50 (調淡) */
-            .encouragement.level-2 {
-                background-color: var(--color-primary);
-            }
-
-            /* 51-80 */
-            .encouragement.level-3 {
-                background-color: var(--color-light-correct);
-            }
-
-            /* 81-100 (調淡) */
-            .dark-mode .encouragement.level-2 {
-                color: #1e272e;
-            }
-
-            /* Fix text contrast for level-2 */
             .score-display {
                 font-size: 3rem;
                 font-weight: 700;
@@ -773,19 +878,21 @@
                 padding: 20px;
                 border-radius: 15px;
                 box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-                transition: background-color 0.3s;
             }
 
-            /* 答對底色調淡 */
             .result-item.correct {
                 background-color: var(--color-light-correct);
                 border: 1px solid #7bc6b9;
             }
 
-            /* 答錯底色調淡 */
             .result-item.incorrect {
                 background-color: var(--color-light-incorrect);
                 border: 1px solid #e89fb0;
+            }
+
+            .result-item.unanswered {
+                background-color: var(--color-background);
+                border: 1px solid var(--color-border);
             }
 
             .result-detail {
@@ -802,14 +909,12 @@
                 margin: 5px 0;
             }
 
-            /* 移除斜體 */
             .explanation-text {
                 color: #333;
                 background-color: rgba(255, 255, 255, 0.5);
                 padding: 10px;
                 border-radius: 8px;
                 margin-top: 10px;
-                transition: background-color 0.3s, color 0.3s;
             }
 
             .dark-mode .explanation-text {
@@ -817,82 +922,49 @@
                 color: #ecf0f1;
             }
 
-            .dark-mode .result-item.correct .result-detail span[style*="color: green"] {
-                color: var(--color-correct) !important;
+            .result-actions {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+                margin-top: 20px;
             }
 
-            .dark-mode .result-item.incorrect .result-detail span[style*="color: green"] {
-                color: var(--color-correct) !important;
-            }
-
-            .dark-mode .result-item.incorrect .result-detail span[style*="color: red"] {
-                color: var(--color-incorrect) !important;
-            }
-
-            /* --- Responsiveness (Mobile First) --- */
-            @media (max-width: 600px) {
+            /* --- Responsiveness --- */
+            @media (max-width: 640px) {
                 .container {
                     padding: 15px;
                     width: 100%;
                 }
 
                 .main-title {
-                    font-size: 1.4rem;
-                    /* 關鍵調整: 標題字體進一步縮小 */
-                    margin-bottom: 15px;
+                    font-size: 1.35rem;
+                    margin-bottom: 12px;
                     gap: 8px !important;
-                    /* 縮小 Logo 間距 */
                 }
 
                 .main-title img {
-                    max-width: 25px;
-                    /* 關鍵調整: 縮小 Logo 尺寸 */
-                }
-
-                .header {
-                    flex-direction: column;
-                    align-items: stretch;
-                    margin-bottom: 10px;
-                }
-
-                .font-size-control {
-                    justify-content: space-between;
-                    margin-top: 10px;
-                }
-
-                .btn {
-                    padding: 10px 15px;
-                }
-
-                .btn-nav {
-                    padding: 12px 18px;
+                    max-width: 26px;
                 }
 
                 #chapter-filters.filter-options {
-                    /* 手機上使用 2 欄，避免過於擁擠 */
-                    grid-template-columns: 1fr 1fr;
+                    grid-template-columns: 1fr;
                     gap: 10px;
                 }
 
-                /* V13 FIX: 確保手機上 checkbox label 的最小寬高，使其均勻 */
-                .checkbox-label {
-                    min-height: 50px;
-                    font-size: 0.9rem;
-                }
-
-                /* V18: 題目領域在手機上仍然分散，但間距縮小 */
                 #topic-filters.filter-options {
                     gap: 10px;
                     padding: 0;
                 }
 
+                .home-action-buttons, .result-actions {
+                    grid-template-columns: 1fr;
+                }
+
                 .quiz-navigation {
                     flex-direction: row;
-                    /* 在手機上保持水平佈局 */
                     flex-wrap: wrap;
                 }
 
-                /* 在手機上，導航和提交按鈕平均分配 */
                 .quiz-navigation #prev-btn, .quiz-navigation #next-btn {
                     flex-grow: 1;
                     max-width: 48%;
@@ -900,48 +972,32 @@
 
                 .quiz-navigation #submit-btn {
                     order: 3;
-                    /* 讓它排在最後一行 */
                     flex-basis: 100%;
-                    /* 獨佔一行 */
                     max-width: 100%;
                     margin-top: 10px;
                 }
 
-                
-
-                /* V9 MOBILE FIX: 在手機上調整開始按鈕大小 */
-                #start-btn {
-                    font-size: 1.2rem;
-                    /* 在手機上使用較小的放大字體 */
-                    padding: 15px 20px;
-                }
-
-                #start-btn > span {
-                    font-size: 1.4em;
-                    /* 在手機上調整圖示大小 */
+                #start-btn, #wrong-start-btn {
+                    font-size: 1.15rem;
+                    padding: 14px 18px;
                 }
             }
         </style>
     </head>
     <body>
         <div class="container">
-            <!-- Global Header with Font Size Control -->
             <header class="header">
                 <h1 class="main-title" style="display: flex; align-items: center; justify-content: center; gap: 15px;">
-                    <img src="https://i.postimg.cc/G371Yyqv/wan-zheng.png" alt="公司 Logo" style="max-width: 40px; height: auto; object-fit: contain; border-radius: 0; box-shadow: none; border: none;">
-                    <!-- 標題已修改為：TIMS初階行銷企劃_題庫訓練 -->
+                    <img src="https://i.postimg.cc/G371Yyqv/wan-zheng.png" alt="Logo">
                     TIMS初階行銷企劃_題庫訓練
-            
                 </h1>
                 <div class="font-size-control">
-                    <!-- Auto-Next Toggle Button -->
                     <button id="auto-next-toggle-btn" class="auto-next-btn" onclick="toggleAutoNext()" title="作答後自動切換至下一題（間隔 2 秒）">
                         ⏱️ 自動切題：關
                     </button>
-                    <!-- NEW: Theme Toggle Button (Left of size control) -->
                     <button id="theme-toggle-btn" class="btn btn-primary" onclick="toggleTheme()" style="padding: 8px 15px; font-size: 1.1rem; box-shadow: none; border: 1px solid var(--color-border);">
-                    🌙 <!-- Default icon - will be updated by JS -->
-                </button>
+                        🌙
+                    </button>
                     <label for="font-size-select">字體大小:</label>
                     <select id="font-size-select" onchange="adjustFontSize(this.value)">
                         <option value="s">小 (S)</option>
@@ -952,20 +1008,41 @@
                     </select>
                 </div>
             </header>
+
             <main id="app">
-                <!-- Content will be rendered here by JavaScript -->
                 <!-- 1. Home Screen Template -->
                 <section id="home-screen">
-                    <!-- 根據您的要求，標題已更改 -->
                     <h2>題庫來源：2026版本</h2>
-                    <div class="filter-group">
-                        <h3 style="margin-top:0; font-size: 1.1rem; color: var(--color-text-light);">章節選擇</h3>
-                        <div id="chapter-filters" class="filter-options">
-                        <!-- Chapter Checkboxes generated by JS (Default: Unchecked) -->
+
+                    <!-- 整體訓練完成度與錯題儀表板 -->
+                    <div class="progress-dashboard">
+                        <div class="progress-header-row">
+                            <div class="progress-title">
+                                📊 總訓練完成度：<span id="overall-progress-text">0 / 0 題 (0%)</span>
+                            </div>
+                            <div class="progress-stats-badges">
+                                <span class="stat-badge wrong-badge" id="overall-wrong-badge">📕 待複習錯題：0 題</span>
+                                <button class="reset-progress-link" onclick="confirmResetProgress()" title="清除所有訓練進度與錯題紀錄">重置紀錄</button>
+                            </div>
+                        </div>
+                        <div class="overall-bar-bg">
+                            <div class="overall-bar-fill" id="overall-bar-fill"></div>
+                        </div>
                     </div>
-                    </div>
+
                     <div class="filter-group">
-                        <h3 style="margin-top:0; font-size: 1.1rem; color: var(--color-text-light);">題目領域</h3>
+                        <div class="filter-group-header">
+                            <h3 style="margin:0; font-size: 1.1rem; color: var(--color-text);">章節選擇（含各章訓練完成度）</h3>
+                            <div class="quick-select-btns">
+                                <button type="button" class="mini-action-btn" onclick="selectAllChapters(true)">全選</button>
+                                <button type="button" class="mini-action-btn" onclick="selectAllChapters(false)">清空</button>
+                            </div>
+                        </div>
+                        <div id="chapter-filters" class="filter-options"></div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3 style="margin-top:0; font-size: 1.1rem; color: var(--color-text);">題目領域</h3>
                         <div id="topic-filters" class="filter-options">
                             <input type="checkbox" id="topic-theory" name="topic" value="理論題">
                             <label for="topic-theory" class="checkbox-label adjustable-text">理論題</label>
@@ -973,62 +1050,62 @@
                             <label for="topic-practice" class="checkbox-label adjustable-text">實務題</label>
                         </div>
                     </div>
-                    <div class="training-info adjustable-text">
-                    <!-- 根據使用者要求修改此處文字 -->
-                    選擇的範圍中，載入 "全部題目" 並隨機打亂順序進行測驗
-                </div>
-                    <!-- V9 START: 放大後的「開始訓練」按鈕 -->
-                    <button id="start-btn" class="btn btn-primary" style="width: 100%; margin-top: 25px; display: flex; align-items: center; justify-content: center; gap: 10px;" onclick="startTraining()">
-                        <!-- V9: 放大圖示 size: 1.6em (桌面), 1.4em (手機) -->
-                        <span style="font-size: 1.6em;">🚀</span>
-                        <!-- V9: 放大字體 size: 1.4rem (桌面), 1.2rem (手機) -->
-                        開始訓練
-                
-                    </button>
-                    <!-- V9 END -->
-                </section>
-                <!-- 2. Quiz Screen Template (Initially Hidden) -->
-                <section id="quiz-screen" style="display: none;">
-                    <div class="quiz-header"></div>
-                    <div id="quiz-card-container">
-                    <!-- Quiz Card generated by JS -->
-                </div>
-                    <!-- NEW: 即時反饋區域 -->
-                    <div id="feedback-area"></div>
-                    <div class="quiz-navigation">
-                        <button id="prev-btn" class="btn btn-nav adjustable-text" onclick="navigateQuiz(-1)" disabled>
-                        上一題
-                    </button>
-                        <button id="next-btn" class="btn btn-nav adjustable-text" onclick="navigateQuiz(1)">
-                        下一題
-                    </button>
-                        <!-- 關鍵修改：在交卷按鈕中加入圖示 (✅) -->
-                        <!-- 由於是即時反饋，此按鈕功能改為「完成訓練並查看總成績」 -->
-                        <button id="submit-btn" class="btn btn-submit adjustable-text" onclick="submitQuiz()">
-                            <span style="font-size: 1.1em; transform: translateY(1px);">✅</span> 完成訓練
-                    
+
+                    <div id="selection-summary-box" class="training-info adjustable-text">
+                        請勾選章節或題目領域，系統將載入對應題目並隨機出題
+                    </div>
+
+                    <div class="home-action-buttons">
+                        <button id="start-btn" class="btn btn-primary" style="display: flex; align-items: center; justify-content: center; gap: 10px;" onclick="startTraining('normal')">
+                            <span style="font-size: 1.4em;">🚀</span>
+                            開始一般訓練
+                        </button>
+                        <button id="wrong-start-btn" class="btn" style="display: flex; align-items: center; justify-content: center; gap: 8px;" onclick="startTraining('wrong')">
+                            <span style="font-size: 1.3em;">📕</span>
+                            <span id="wrong-btn-label">錯題練習 (0)</span>
                         </button>
                     </div>
                 </section>
-                <!-- 3. Result Screen Template (Initially Hidden) -->
+
+                <!-- 2. Quiz Screen Template -->
+                <section id="quiz-screen" style="display: none;">
+                    <div class="quiz-header">
+                        <span id="quiz-mode-badge" class="quiz-mode-badge">🚀 一般訓練</span>
+                        <span id="quiz-progress-text" class="quiz-progress-text">第 1 / 10 題</span>
+                    </div>
+                    <div id="quiz-card-container"></div>
+                    <div id="feedback-area"></div>
+                    <div class="quiz-navigation">
+                        <button id="prev-btn" class="btn btn-nav adjustable-text" onclick="navigateQuiz(-1)" disabled>
+                            上一題
+                        </button>
+                        <button id="next-btn" class="btn btn-nav adjustable-text" onclick="navigateQuiz(1)">
+                            下一題
+                        </button>
+                        <button id="submit-btn" class="btn btn-submit adjustable-text" onclick="submitQuiz()">
+                            <span style="font-size: 1.1em;">✅</span> 完成訓練
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 3. Result Screen Template -->
                 <section id="result-screen" style="display: none;">
                     <h2 style="margin-bottom: 10px;">測驗結果分析</h2>
-                    <div id="result-score" class="encouragement">
-                    <!-- Score and Encouragement text generated by JS -->
-                </div>
-                    <div id="result-details">
-                    <!-- Detailed results generated by JS -->
-                </div>
-                    <button class="btn btn-primary adjustable-text" style="width: 100%; margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 10px;" onclick="location.reload()">
-                        <span style="font-size: 1.2em;">🏠</span> 返回首頁重新訓練
-                
-                    </button>
+                    <div id="result-score" class="encouragement"></div>
+                    <div id="result-details"></div>
+                    <div class="result-actions">
+                        <button id="retry-session-wrong-btn" class="btn adjustable-text" style="background-color: #FFD1D8; border: 2px solid #ff8fa0; display: flex; align-items: center; justify-content: center; gap: 8px;" onclick="retrySessionWrong()">
+                            <span>📕</span> 練習本次答錯題目
+                        </button>
+                        <button class="btn btn-primary adjustable-text" style="display: flex; align-items: center; justify-content: center; gap: 10px;" onclick="returnToHome()">
+                            <span>🏠</span> 返回首頁查看進度
+                        </button>
+                    </div>
                 </section>
             </main>
         </div>
         <script>
             // --- I. 資料結構 (Data Structure) ---
-            // 題庫資料
             const quizData = [{
                 "chapter": "CH1",
                 "topic": "理論題",
@@ -10021,15 +10098,68 @@
                 "explanation": "CRM的核心並非單純提升銷售或滿足顧客需求，而是要建立「可信賴的資料庫」。透過完整且正確的資料，企業才能深入分析顧客行為，長期維繫顧客關係，進而支撐後續的行銷決策與服務設計。"
             }, ];
 
-            // --- II. 狀態管理 (State Management) ---
+            // 為每道題目建立唯一識別 ID (ch_topic_index)
+            const indexedQuizData = quizData.map((q, idx) => ({
+                ...q,
+                _id: `${q.chapter}_${q.topic}_${idx}`
+            }));
+
+            // --- II. 狀態管理與學習紀錄 (State & LocalStorage Persistence) ---
+            const STORAGE_KEY_STATS = 'tims_quiz_progress_v1';
+            // 結構: { [questionId]: { answeredCount: number, correctCount: number, wrongCount: number, inWrongBook: boolean, lastResult: 'correct'|'wrong' } }
+
+            let questionStats = {};
             let currentQuiz = [];
-            // 當前測驗的 10 題
             let userAnswers = {};
-            // 儲存使用者答案 { questionIndex: 'A' }
             let currentQuestionIndex = 0;
             let totalQuestions = 0;
+            let currentMode = 'normal'; // 'normal' or 'wrong'
             let isAutoNextEnabled = false;
             let autoNextTimer = null;
+
+            function loadQuestionStats() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY_STATS);
+                    questionStats = raw ? JSON.parse(raw) : {};
+                } catch (e) {
+                    console.error('Failed to load progress stats:', e);
+                    questionStats = {};
+                }
+            }
+
+            function saveQuestionStats() {
+                try {
+                    localStorage.setItem(STORAGE_KEY_STATS, JSON.stringify(questionStats));
+                } catch (e) {
+                    console.error('Failed to save progress stats:', e);
+                }
+            }
+
+            function recordQuestionAttempt(questionId, isCorrect) {
+                const prev = questionStats[questionId] || {
+                    answeredCount: 0,
+                    correctCount: 0,
+                    wrongCount: 0,
+                    inWrongBook: false,
+                    lastResult: null
+                };
+
+                prev.answeredCount += 1;
+                if (isCorrect) {
+                    prev.correctCount += 1;
+                    prev.lastResult = 'correct';
+                    // 答對後自動移出待複習錯題本
+                    prev.inWrongBook = false;
+                } else {
+                    prev.wrongCount += 1;
+                    prev.lastResult = 'wrong';
+                    // 答錯自動加入待複習錯題本
+                    prev.inWrongBook = true;
+                }
+
+                questionStats[questionId] = prev;
+                saveQuestionStats();
+            }
 
             function clearAutoNextTimer() {
                 if (autoNextTimer) {
@@ -10061,20 +10191,15 @@
 
             // --- III. 核心功能 (Core Functions) ---
 
-            /** V11 NEW: 獲取主題相關的顏色變數 */
             function getColorVariables() {
-                const isDarkMode = document.body.classList.contains('dark-mode');
                 const root = document.documentElement;
-
                 return {
-                    // 獲取 CSS 變數中的顏色，確保適應主題
                     correctColor: getComputedStyle(root).getPropertyValue('--color-green-text'),
                     wrongColor: getComputedStyle(root).getPropertyValue('--color-red-text'),
                     defaultColor: getComputedStyle(root).getPropertyValue('--color-text-light'),
                 };
             }
 
-            /** 調整全文字體大小 */
             function adjustFontSize(size) {
                 const root = document.documentElement;
                 const sizeMap = {
@@ -10084,82 +10209,129 @@
                     'xl': 'var(--font-xl)',
                     'xxl': 'var(--font-xxl)'
                 };
-
                 root.style.setProperty('--current-font-size', sizeMap[size] || sizeMap['m']);
                 localStorage.setItem('fontSize', size);
 
-                // 確保所有可調整字體的元素立即更新
                 document.querySelectorAll('.adjustable-text').forEach(el => {
-                    // This line is often redundant if CSS variables are set correctly, but kept for robustness
                     el.style.fontSize = getComputedStyle(root).getPropertyValue('--current-font-size');
-                }
-                );
+                });
             }
 
-            /** 切換亮色/暗色主題 */
             function toggleTheme() {
                 const body = document.body;
                 const isDarkMode = body.classList.toggle('dark-mode');
-
-                if (isDarkMode) {
-                    localStorage.setItem('theme', 'dark');
-                } else {
-                    localStorage.setItem('theme', 'light');
-                }
-                // 確保按鈕的背景色和圖示能正確更新
+                localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
                 updateButtonColors();
-                // 切換主題後，如果當前有題目，需要重新渲染一次反饋區域以更新顏色
                 if (document.getElementById('quiz-screen').style.display !== 'none') {
                     const userAnswer = userAnswers[currentQuestionIndex];
                     if (userAnswer !== undefined) {
-                        // 如果當前頁面已經作答，重新渲染反饋區以更新顏色
                         renderFeedback(currentQuestionIndex, userAnswer);
                     }
                 }
             }
 
-            /** 輔助函數：更新按鈕顏色以匹配主題 */
             function updateButtonColors() {
-                const body = document.body;
-                const isDarkMode = body.classList.contains('dark-mode');
+                const isDarkMode = document.body.classList.contains('dark-mode');
                 const toggleBtn = document.getElementById('theme-toggle-btn');
-
                 if (toggleBtn) {
-                    // 更新圖示
                     toggleBtn.innerHTML = isDarkMode ? '☀️' : '🌙';
                 }
-
-                // 當前頁面如果已經在 Quiz，需要重新渲染一次導航按鈕的 disabled 狀態，
-                // 因為 disabled 的樣式在 dark mode 下也調整了。
                 if (document.getElementById('quiz-screen').style.display !== 'none') {
                     updateNavigationButtons();
                 }
             }
 
-            /** 從數據中提取不重複的值 */
             function extractUniqueValues(data, key) {
-                // 1. 提取不重複的章節名稱 (例如: CH1, CH10, CH2)
                 const uniqueValues = [...new Set(data.map(item => item[key]))];
-
-                // 2. 使用自訂比較函式進行數字排序
-                return uniqueValues.sort( (a, b) => {
-                    // 提取數字部分 (移除前兩個字元 "CH"，並轉為整數)
+                return uniqueValues.sort((a, b) => {
                     const numA = parseInt(a.slice(2));
                     const numB = parseInt(b.slice(2));
-
-                    // 數字相減，實現數字排序 (例如 10 - 2 = 8，所以 2 在前)
                     return numA - numB;
-                }
-                );
+                });
             }
 
-            /** 渲染章節過濾器 */
-            function renderChapterFilters() {
-                // 現在 chapters 陣列會是 CH1, CH2, ..., CH10
-                const chapters = extractUniqueValues(quizData, 'chapter');
-                const filterContainer = document.getElementById('chapter-filters');
+            /** 計算整體與各章節訓練完成度 */
+            function computeProgressMetrics() {
+                const totalAll = indexedQuizData.length;
+                let completedAll = 0;
+                let wrongAll = 0;
 
-                // V12 NEW: 章節標題對照表
+                const byChapter = {};
+                indexedQuizData.forEach(q => {
+                    if (!byChapter[q.chapter]) {
+                        byChapter[q.chapter] = { total: 0, completed: 0, wrong: 0 };
+                    }
+                    byChapter[q.chapter].total += 1;
+
+                    const st = questionStats[q._id];
+                    if (st && st.answeredCount > 0) {
+                        completedAll += 1;
+                        byChapter[q.chapter].completed += 1;
+                    }
+                    if (st && st.inWrongBook) {
+                        wrongAll += 1;
+                        byChapter[q.chapter].wrong += 1;
+                    }
+                });
+
+                return { totalAll, completedAll, wrongAll, byChapter };
+            }
+
+            /** 更新首頁整體進度儀表板與錯題按鈕 */
+            function updateDashboardUI() {
+                const { totalAll, completedAll, wrongAll } = computeProgressMetrics();
+                const pct = totalAll > 0 ? Math.round((completedAll / totalAll) * 100) : 0;
+
+                document.getElementById('overall-progress-text').textContent = `${completedAll} / ${totalAll} 題 (${pct}%)`;
+                document.getElementById('overall-bar-fill').style.width = `${pct}%`;
+                document.getElementById('overall-wrong-badge').textContent = `📕 待複習錯題：${wrongAll} 題`;
+
+                updateSelectionSummary();
+            }
+
+            /** 更新當前篩選範圍的題數與錯題數提示 */
+            function updateSelectionSummary() {
+                const selectedChapters = Array.from(document.querySelectorAll('#chapter-filters input:checked')).map(cb => cb.value);
+                const selectedTopics = Array.from(document.querySelectorAll('#topic-filters input:checked')).map(cb => cb.value);
+
+                const matchingQuestions = indexedQuizData.filter(q =>
+                    (selectedChapters.length === 0 || selectedChapters.includes(q.chapter)) &&
+                    (selectedTopics.length === 0 || selectedTopics.includes(q.topic))
+                );
+
+                // 若都沒有勾選，顯示總錯題數；若有勾選，顯示該篩選範圍內的題數與錯題數
+                const hasFilter = selectedChapters.length > 0 || selectedTopics.length > 0;
+                const scopedWrongQuestions = matchingQuestions.filter(q => questionStats[q._id]?.inWrongBook);
+
+                const wrongBtn = document.getElementById('wrong-start-btn');
+                const wrongBtnLabel = document.getElementById('wrong-btn-label');
+                const summaryBox = document.getElementById('selection-summary-box');
+
+                wrongBtnLabel.textContent = `錯題練習 (${scopedWrongQuestions.length})`;
+                wrongBtn.disabled = scopedWrongQuestions.length === 0;
+
+                if (!hasFilter) {
+                    summaryBox.innerHTML = `尚未勾選篩選條件（目前全題庫共 <b>${indexedQuizData.length}</b> 題，待複習錯題 <b>${scopedWrongQuestions.length}</b> 題）`;
+                } else {
+                    const completedInScope = matchingQuestions.filter(q => questionStats[q._id]?.answeredCount > 0).length;
+                    const scopePct = matchingQuestions.length > 0 ? Math.round((completedInScope / matchingQuestions.length) * 100) : 0;
+                    summaryBox.innerHTML = `已選範圍共 <b>${matchingQuestions.length}</b> 題（訓練完成度：<b>${completedInScope}/${matchingQuestions.length} 題，${scopePct}%</b> ｜ 待複習錯題：<b>${scopedWrongQuestions.length}</b> 題）`;
+                }
+            }
+
+            function selectAllChapters(checked) {
+                document.querySelectorAll('#chapter-filters input[type="checkbox"]').forEach(cb => {
+                    cb.checked = checked;
+                });
+                updateSelectionSummary();
+            }
+
+            /** 渲染章節過濾器（含各章完成度進度條與錯題數） */
+            function renderChapterFilters() {
+                const chapters = extractUniqueValues(indexedQuizData, 'chapter');
+                const filterContainer = document.getElementById('chapter-filters');
+                const { byChapter } = computeProgressMetrics();
+
                 const chapterTitles = {
                     "CH1": "Ch1 行銷源典",
                     "CH2": "Ch2 市場分析",
@@ -10173,74 +10345,108 @@
                     "CH10": "Ch10 行銷績效KPI"
                 };
 
+                const storedChapters = JSON.parse(localStorage.getItem('selectedChapters') || '[]');
+
                 filterContainer.innerHTML = chapters.map(chapter => {
                     const displayName = chapterTitles[chapter] || chapter;
-                    return `
-                <input type="checkbox" id="chapter-${chapter}" name="chapter" value="${chapter}">
-                <label for="chapter-${chapter}" class="checkbox-label adjustable-text">${displayName}</label>
-            `
-                }
-                ).join('');
+                    const stat = byChapter[chapter] || { total: 0, completed: 0, wrong: 0 };
+                    const pct = stat.total > 0 ? Math.round((stat.completed / stat.total) * 100) : 0;
+                    const isChecked = storedChapters.includes(chapter) ? 'checked' : '';
+                    const wrongTagHTML = stat.wrong > 0
+                        ? `<span class="chapter-wrong-tag">錯題 ${stat.wrong}</span>`
+                        : `<span>無錯題</span>`;
 
-                // 載入儲存的篩選狀態
-                const storedChapters = JSON.parse(localStorage.getItem('selectedChapters') || '[]');
-                storedChapters.forEach(chapter => {
-                    const checkbox = document.getElementById(`chapter-${chapter}`);
-                    if (checkbox)
-                        checkbox.checked = true;
-                }
-                );
+                    return `
+                        <div>
+                            <input type="checkbox" id="chapter-${chapter}" name="chapter" value="${chapter}" ${isChecked} onchange="updateSelectionSummary()">
+                            <label for="chapter-${chapter}" class="chapter-card-label">
+                                <div class="chapter-card-top">
+                                    <span class="chapter-name-text">${displayName}</span>
+                                    <span class="chapter-pct-badge ${pct === 100 ? 'completed' : ''}">${pct}%</span>
+                                </div>
+                                <div class="chapter-progress-bar-bg">
+                                    <div class="chapter-progress-bar-fill" style="width: ${pct}%;"></div>
+                                </div>
+                                <div class="chapter-card-meta">
+                                    <span>已完成 ${stat.completed}/${stat.total} 題</span>
+                                    ${wrongTagHTML}
+                                </div>
+                            </label>
+                        </div>
+                    `;
+                }).join('');
 
                 const storedTopics = JSON.parse(localStorage.getItem('selectedTopics') || '[]');
                 storedTopics.forEach(topic => {
-                    const checkbox = document.getElementById(`topic-${topic.toLowerCase()}`);
-                    if (checkbox)
-                        checkbox.checked = true;
-                }
-                );
+                    const idMap = { '理論題': 'topic-theory', '實務題': 'topic-practice' };
+                    const checkbox = document.getElementById(idMap[topic]);
+                    if (checkbox) checkbox.checked = true;
+                });
+
+                // 綁定領域勾選事件
+                document.querySelectorAll('#topic-filters input[type="checkbox"]').forEach(cb => {
+                    cb.onchange = updateSelectionSummary;
+                });
             }
 
-            /** 開始訓練/測驗 */
-            function startTraining() {
+            /** 開始訓練/測驗 (mode: 'normal' | 'wrong') */
+            function startTraining(mode = 'normal') {
                 const selectedChapters = Array.from(document.querySelectorAll('#chapter-filters input:checked')).map(cb => cb.value);
                 const selectedTopics = Array.from(document.querySelectorAll('#topic-filters input:checked')).map(cb => cb.value);
 
-                if (selectedChapters.length === 0 && selectedTopics.length === 0) {
-                    // 使用自訂訊息框替代 alert
+                if (mode === 'normal' && selectedChapters.length === 0 && selectedTopics.length === 0) {
                     showMessageBox('請選擇至少一個章節或題目領域！');
                     return;
                 }
 
-                // 1. 過濾題庫
-                let filteredData = quizData.filter(q => (selectedChapters.length === 0 || selectedChapters.includes(q.chapter)) && (selectedTopics.length === 0 || selectedTopics.includes(q.topic)));
+                let filteredData = indexedQuizData.filter(q =>
+                    (selectedChapters.length === 0 || selectedChapters.includes(q.chapter)) &&
+                    (selectedTopics.length === 0 || selectedTopics.includes(q.topic))
+                );
 
-                if (filteredData.length === 0) {
-                    showMessageBox('篩選條件下沒有任何題目，請重新選擇！');
-                    return;
+                if (mode === 'wrong') {
+                    filteredData = filteredData.filter(q => questionStats[q._id]?.inWrongBook);
+                    if (filteredData.length === 0) {
+                        showMessageBox('目前篩選範圍內沒有待複習的錯題！');
+                        return;
+                    }
+                } else {
+                    if (filteredData.length === 0) {
+                        showMessageBox('篩選條件下沒有任何題目，請重新選擇！');
+                        return;
+                    }
                 }
 
-                // 儲存篩選狀態
                 localStorage.setItem('selectedChapters', JSON.stringify(selectedChapters));
                 localStorage.setItem('selectedTopics', JSON.stringify(selectedTopics));
 
-                // 2. 載入篩選範圍的全部題目並隨機打亂順序
+                currentMode = mode;
                 currentQuiz = generateQuizQuestions(filteredData);
                 totalQuestions = currentQuiz.length;
                 userAnswers = {};
-                // 重置答案
                 currentQuestionIndex = 0;
 
-                // 3. 切換畫面
+                launchQuizScreen();
+            }
+
+            function launchQuizScreen() {
                 document.getElementById('home-screen').style.display = 'none';
                 document.getElementById('result-screen').style.display = 'none';
                 document.getElementById('quiz-screen').style.display = 'block';
 
-                // 4. 渲染第一道題目
+                const modeBadge = document.getElementById('quiz-mode-badge');
+                if (currentMode === 'wrong') {
+                    modeBadge.textContent = '📕 錯題特訓模式（答對自動移出錯題本）';
+                    modeBadge.classList.add('wrong-mode');
+                } else {
+                    modeBadge.textContent = '🚀 一般題庫訓練';
+                    modeBadge.classList.remove('wrong-mode');
+                }
+
                 renderQuestion(currentQuestionIndex);
                 updateNavigationButtons();
             }
 
-            /** 將篩選後的全部題目隨機打亂順序 */
             function generateQuizQuestions(filteredData) {
                 const shuffled = [...filteredData];
                 for (let i = shuffled.length - 1; i > 0; i--) {
@@ -10253,95 +10459,93 @@
             /** 渲染當前題目 */
             function renderQuestion(index) {
                 const question = currentQuiz[index];
-                if (!question)
-                    return;
+                if (!question) return;
+
+                document.getElementById('quiz-progress-text').textContent = `第 ${index + 1} / ${totalQuestions} 題`;
 
                 const container = document.getElementById('quiz-card-container');
                 const answerKeys = ['A', 'B', 'C', 'D'];
                 const userAnswer = userAnswers[index];
                 const isAnswered = userAnswer !== undefined;
+                const st = questionStats[question._id];
+
+                const wrongPill = (st && st.wrongCount > 0)
+                    ? `<span class="wrong-count-pill">歷史答錯 ${st.wrongCount} 次</span>`
+                    : '';
 
                 const optionsHTML = answerKeys.map(key => {
                     let labelClass = 'option-label adjustable-text';
                     let disabledAttr = isAnswered ? 'disabled' : '';
 
-                    // 如果已作答，且這是正確答案，則高亮它 (邊框/背景)
                     if (isAnswered && key === question.answer) {
                         labelClass += ' correct-highlight';
-                    } // 如果是使用者錯誤的選擇
-                    else if (isAnswered && key === userAnswer) {
-                        // ** V24: 新增錯誤選項的高亮類別 **
-                        // 這裡不需要額外的檢查，因為邏輯在前面已經檢查過是否是正確答案
-                        if (key !== question.answer) {
-                            labelClass += ' wrong-highlight';
-                        }
+                    } else if (isAnswered && key === userAnswer && key !== question.answer) {
+                        labelClass += ' wrong-highlight';
                     }
 
                     return `
-                    <li class="option-item">
-                        <input type="radio" id="q${index}-option-${key}" name="question-${index}" value="${key}" 
-                               ${userAnswer === key ? 'checked' : ''}
-                               ${disabledAttr}
-                               onclick="handleOptionChange('${key}')">
-                        <label for="q${index}-option-${key}" class="${labelClass}">
-                            <span style="font-weight: 700; margin-right: 10px;">${key}.</span> ${question[key]}
-                        </label>
-                    </li>
-                `;
-                }
-                ).join('');
+                        <li class="option-item">
+                            <input type="radio" id="q${index}-option-${key}" name="question-${index}" value="${key}" 
+                                   ${userAnswer === key ? 'checked' : ''}
+                                   ${disabledAttr}
+                                   onclick="handleOptionChange('${key}')">
+                            <label for="q${index}-option-${key}" class="${labelClass}">
+                                <span style="font-weight: 700; margin-right: 10px;">${key}.</span> ${question[key]}
+                            </label>
+                        </li>
+                    `;
+                }).join('');
 
                 container.innerHTML = `
-                <div class="quiz-card adjustable-text">
-                    <p class="question-text">
-                        Q${index + 1}. ${question.question}
-                    </p>
-                    <ul class="options-list">
-                        ${optionsHTML}
-                    </ul>
-                </div>
-            `;
+                    <div class="quiz-card adjustable-text">
+                        <div class="question-meta-tag">
+                            <span>📌 ${question.chapter} · ${question.topic}</span>
+                            ${wrongPill}
+                        </div>
+                        <p class="question-text">
+                            Q${index + 1}. ${question.question}
+                        </p>
+                        <ul class="options-list">
+                            ${optionsHTML}
+                        </ul>
+                    </div>
+                `;
 
-                // 確保選項的字體大小也是可調整的
                 container.querySelectorAll('.adjustable-text').forEach(el => {
                     el.style.fontSize = getComputedStyle(document.documentElement).getPropertyValue('--current-font-size');
-                }
-                );
+                });
 
-                // 如果已作答，立即渲染反饋區
                 if (isAnswered) {
                     renderFeedback(index, userAnswer);
                 } else {
                     document.getElementById('feedback-area').innerHTML = '';
                 }
 
-                // 更新頁面標題（可選）
                 document.title = `Q${index + 1}/${totalQuestions} | TIMS 測驗`;
-
-                // 更新導航按鈕狀態
                 updateNavigationButtons();
             }
 
-            /** V8 NEW: 處理選項點擊並提供即時反饋 */
+            /** 處理選項點擊並即時記錄訓練進度與錯題 */
             function handleOptionChange(selectedValue) {
                 const index = currentQuestionIndex;
+                const question = currentQuiz[index];
 
-                // 1. 儲存答案
+                // 防止重複計分
+                const alreadyAnswered = userAnswers.hasOwnProperty(index);
                 userAnswers[index] = selectedValue;
 
-                // 2. 禁用所有選項 (防止更改)
+                const isCorrect = selectedValue === question.answer;
+                if (!alreadyAnswered) {
+                    recordQuestionAttempt(question._id, isCorrect);
+                }
+
                 document.querySelectorAll(`input[name="question-${index}"]`).forEach(radio => {
                     radio.disabled = true;
-                }
-                );
+                });
 
-                // 3. 渲染反饋區域
                 renderFeedback(index, selectedValue);
-
-                // 4. 更新導航
                 updateNavigationButtons();
 
-                // 5. 若開啟自動切題，2 秒後自動切換到下一題
                 clearAutoNextTimer();
                 if (isAutoNextEnabled && currentQuestionIndex < currentQuiz.length - 1) {
                     autoNextTimer = setTimeout(() => {
@@ -10353,101 +10557,82 @@
                 }
             }
 
-            /** V8 NEW: 渲染即時反饋區域 */
             function renderFeedback(index, selectedValue) {
                 const question = currentQuiz[index];
                 const isCorrect = selectedValue === question.answer;
                 const feedbackArea = document.getElementById('feedback-area');
                 const itemClass = isCorrect ? 'feedback-correct' : 'feedback-incorrect';
-                const icon = isCorrect ? '✅ 答對了！' : '❌ 答錯了...';
+                const icon = isCorrect
+                    ? (currentMode === 'wrong' ? '✅ 答對了！（已移出待複習錯題本）' : '✅ 答對了！')
+                    : '❌ 答錯了（已加入錯題本）';
 
                 const selectedOptionText = question[selectedValue];
                 const correctOptionText = question[question.answer];
-
-                // V11 NEW: 獲取主題顏色
                 const colors = getColorVariables();
 
-                // 找到正確答案的 Label 進行高亮 (邊框/背景)
                 const correctRadio = document.getElementById(`q${index}-option-${question.answer}`);
                 if (correctRadio) {
                     const correctLabel = document.querySelector(`label[for="${correctRadio.id}"]`);
                     if (correctLabel) {
                         correctLabel.classList.add('correct-highlight');
-                        // 移除可能的 wrong-highlight，確保正確答案顏色優先
                         correctLabel.classList.remove('wrong-highlight');
                     }
                 }
 
-                // 如果答錯了，確保選錯的選項也高亮
                 if (!isCorrect) {
                     const wrongRadio = document.getElementById(`q${index}-option-${selectedValue}`);
                     if (wrongRadio) {
                         const wrongLabel = document.querySelector(`label[for="${wrongRadio.id}"]`);
                         if (wrongLabel) {
                             wrongLabel.classList.add('wrong-highlight');
-                            // 移除可能的選中邊框樣式，確保錯誤樣式優先
                             wrongLabel.classList.remove('correct-highlight');
-                            // Note: 雖然 radio:checked + label 樣式可能優先，但 wrong-highlight 設置了 !important 應該會覆蓋
                         }
                     }
                 }
 
-                // 創建反饋 HTML
                 feedbackArea.innerHTML = `
-                <div class="feedback-box adjustable-text ${itemClass}">
-                    <div class="feedback-title">
-                        <span style="color: var(--color-text);">${icon}</span>
-                        <span style="font-weight: 500; font-size: 0.9rem; color: var(--color-text-light);">
-                            (${question.chapter} - ${question.topic})
-                        </span>
-                    </div>
-                    
-                    <p style="margin: 10px 0 0 0; font-weight: 600;">您的選擇 (${selectedValue || '-'}): 
-                        <span style="font-weight: 400; color: ${isCorrect ? colors.correctColor : colors.wrongColor};">
-                            ${selectedOptionText || '未作答'}
-                        </span>
-                    </p>
-                    ${!isCorrect ? // V11 FIX: 確保正確答案文字是綠色的
-                `<p style="margin: 5px 0; font-weight: 600;">正確答案 (${question.answer}): 
+                    <div class="feedback-box adjustable-text ${itemClass}">
+                        <div class="feedback-title">
+                            <span style="color: var(--color-text);">${icon}</span>
+                            <span style="font-weight: 500; font-size: 0.9rem; color: var(--color-text-light);">
+                                (${question.chapter} - ${question.topic})
+                            </span>
+                        </div>
+                        
+                        <p style="margin: 10px 0 0 0; font-weight: 600;">您的選擇 (${selectedValue || '-'}): 
+                            <span style="font-weight: 400; color: ${isCorrect ? colors.correctColor : colors.wrongColor};">
+                                ${selectedOptionText || '未作答'}
+                            </span>
+                        </p>
+                        ${!isCorrect ?
+                        `<p style="margin: 5px 0; font-weight: 600;">正確答案 (${question.answer}): 
                             <span style="font-weight: 400; color: ${colors.correctColor};">
                                 ${correctOptionText}
                             </span>
                         </p>` : ''}
 
-                    <div class="feedback-explanation">
-                        <span style="font-weight: 700;">詳細解析:</span> ${question.explanation}
+                        <div class="feedback-explanation">
+                            <span style="font-weight: 700;">詳細解析:</span> ${question.explanation}
+                        </div>
                     </div>
-                </div>
-            `;
+                `;
 
-                // 確保反饋區的字體大小也是可調整的
                 feedbackArea.querySelectorAll('.adjustable-text').forEach(el => {
                     el.style.fontSize = getComputedStyle(document.documentElement).getPropertyValue('--current-font-size');
-                }
-                );
-
+                });
             }
 
-            /** 更新上一題/下一題按鈕狀態 */
             function updateNavigationButtons() {
                 document.getElementById('prev-btn').disabled = currentQuestionIndex === 0;
                 document.getElementById('next-btn').disabled = currentQuestionIndex >= currentQuiz.length - 1;
-
-                // 確保下一題按鈕在作答後才啟用 (若作答後)
-                const isAnswered = userAnswers.hasOwnProperty(currentQuestionIndex);
-                if (!isAnswered && currentQuestionIndex < currentQuiz.length - 1) {// 如果是未作答狀態，只有切換到下一題的按鈕應該保持禁用，因為我們希望用戶必須作答
-                // 但為了靈活性，允許用戶跳過，所以這裡不改動 next-btn 的禁用邏輯。
-                }
             }
 
-            /** 導航至上一題或下一題 */
             function navigateQuiz(direction) {
                 clearAutoNextTimer();
                 const newIndex = currentQuestionIndex + direction;
                 if (newIndex >= 0 && newIndex < currentQuiz.length) {
                     currentQuestionIndex = newIndex;
                     renderQuestion(currentQuestionIndex);
-                    // 讓頁面滾動到最上方，確保用戶看到新問題
                     document.querySelector('.container').scrollIntoView({
                         behavior: 'smooth',
                         block: 'start'
@@ -10455,21 +10640,21 @@
                 }
             }
 
-            /** 提交測驗並計算結果 (現在只用於切換到結果畫面) */
             function submitQuiz() {
                 clearAutoNextTimer();
-                // 由於採用即時反饋，這裡無需額外儲存答案
 
                 const total = currentQuiz.length;
                 let correctCount = 0;
                 const results = [];
+                const sessionWrongQuestions = [];
 
-                currentQuiz.forEach( (q, index) => {
+                currentQuiz.forEach((q, index) => {
                     const userAnswer = userAnswers[index];
-                    // 只有已作答的題目才進行評分
                     const isCorrect = userAnswer !== undefined && userAnswer === q.answer;
                     if (isCorrect) {
                         correctCount++;
+                    } else if (userAnswer !== undefined) {
+                        sessionWrongQuestions.push(q);
                     }
 
                     results.push({
@@ -10479,31 +10664,51 @@
                         correctAnswer: q.answer,
                         isCorrect: isCorrect,
                         explanation: q.explanation,
-                        options: {
-                            A: q.A,
-                            B: q.B,
-                            C: q.C,
-                            D: q.D
-                        },
+                        options: { A: q.A, B: q.B, C: q.C, D: q.D },
                         chapter: q.chapter,
                         topic: q.topic
                     });
-                }
-                );
+                });
 
-                // 儲存結果到全局/會話中 (如果需要，但這裡只做展示)
-                window.finalResults = results;
-                const score = Math.round((correctCount / total) * 100);
+                window.sessionWrongQuestions = sessionWrongQuestions;
+                const score = total > 0 ? Math.round((correctCount / total) * 100) : 0;
 
-                // 切換到結果畫面
                 document.getElementById('quiz-screen').style.display = 'none';
                 document.getElementById('result-screen').style.display = 'block';
+
+                const retryBtn = document.getElementById('retry-session-wrong-btn');
+                if (sessionWrongQuestions.length > 0) {
+                    retryBtn.disabled = false;
+                    retryBtn.innerHTML = `<span>📕</span> 練習本次答錯題目 (${sessionWrongQuestions.length} 題)`;
+                } else {
+                    retryBtn.disabled = true;
+                    retryBtn.innerHTML = `<span>🎉</span> 本次無答錯題目`;
+                }
 
                 renderResultScreen(score, correctCount, total, results);
                 document.title = `測驗結果 | TIMS 測驗`;
             }
 
-            /** 渲染結果畫面 (邏輯與之前保持一致) */
+            function retrySessionWrong() {
+                if (!window.sessionWrongQuestions || window.sessionWrongQuestions.length === 0) return;
+                currentMode = 'wrong';
+                currentQuiz = generateQuizQuestions(window.sessionWrongQuestions);
+                totalQuestions = currentQuiz.length;
+                userAnswers = {};
+                currentQuestionIndex = 0;
+                launchQuizScreen();
+            }
+
+            function returnToHome() {
+                clearAutoNextTimer();
+                document.getElementById('quiz-screen').style.display = 'none';
+                document.getElementById('result-screen').style.display = 'none';
+                document.getElementById('home-screen').style.display = 'block';
+                document.title = 'TIMS初階行銷企劃_題庫訓練';
+                renderChapterFilters();
+                updateDashboardUI();
+            }
+
             function renderResultScreen(score, correctCount, total, results) {
                 const encouragementDiv = document.getElementById('result-score');
                 const detailDiv = document.getElementById('result-details');
@@ -10511,122 +10716,132 @@
                 let levelClass = 'level-1';
                 let message = "需要加油！行銷企劃的基礎觀念還有些許不足，建議重新複習重點章節。";
                 let scoreIcon = '😓';
-                // Level 1 icon (V7 新增)
 
                 if (score > 80) {
                     levelClass = 'level-3';
                     message = "恭喜！您對行銷企劃證照的知識掌握度非常高，保持這個狀態！";
                     scoreIcon = '🏆';
-                    // Level 81-100 (V7 新增)
                 } else if (score > 50) {
                     levelClass = 'level-2';
                     message = "表現不錯！已經掌握大部分重點，再加強幾個錯誤的觀念就能輕鬆通過！";
                     scoreIcon = '👍';
-                    // Level 51-80 (V7 新增)
                 }
 
-                // V11: 獲取主題顏色
                 const colors = getColorVariables();
 
-                // 渲染分數和鼓勵訊息
                 encouragementDiv.className = `encouragement adjustable-text ${levelClass}`;
                 encouragementDiv.innerHTML = `
-                <div class="score-display">
-                    <span style="margin-right: 15px; font-size: 1.2em;">${scoreIcon}</span> 
-                    ${score} 分
-                </div>
-                <p style="margin-top: 15px;">${message}</p>
-                <p style="font-size: 1rem; font-weight: 500;">答對 ${correctCount} 題 / 總共 ${total} 題</p>
-                <p style="margin-top: 10px; font-size: 0.9rem; font-weight: 600;">詳細的作答紀錄與題解總覽請見下方。</p>
-            `;
+                    <div class="score-display">
+                        <span style="margin-right: 15px; font-size: 1.2em;">${scoreIcon}</span> 
+                        ${score} 分
+                    </div>
+                    <p style="margin-top: 15px;">${message}</p>
+                    <p style="font-size: 1rem; font-weight: 500;">答對 ${correctCount} 題 / 總共 ${total} 題</p>
+                    <p style="margin-top: 10px; font-size: 0.9rem; font-weight: 600;">所有作答紀錄與錯題狀態已自動儲存至訓練進度中。</p>
+                `;
 
-                // 渲染詳細結果
                 detailDiv.innerHTML = results.map(item => {
                     const itemClass = item.userAnswer ? (item.isCorrect ? 'correct' : 'incorrect') : 'unanswered';
-
-                    // 找出使用者選擇的選項內容
                     const userAnswerText = item.userAnswer ? item.options[item.userAnswer] : '未作答';
 
                     return `
-                    <div class="result-item ${itemClass}">
-                        <div class="result-item-header">
-                            <span style="color: var(--color-text);">Q${item.index}. ${item.userAnswer ? (item.isCorrect ? '✅ 答對' : '❌ 答錯') : '❓ 未作答'}</span>
-                            <!-- V7 關鍵新增: 顯示章節與題目領域 -->
-                            <span style="font-size: 0.9rem; font-weight: 500; color: var(--color-text-light);">
-                                (${item.chapter} - ${item.topic})
-                            </span>
-                        </div>
-                        <p class="question-text adjustable-text">
-                            ${item.question}
-                        </p>
-                        
-                        <div class="result-detail adjustable-text">
-                            <p style="font-weight: 600;">您的選擇 (${item.userAnswer || '-'}): 
-                                <span style="font-weight: 400; color: ${item.userAnswer ? (item.isCorrect ? colors.correctColor : colors.wrongColor) : colors.defaultColor};">
-                                    ${userAnswerText}
+                        <div class="result-item ${itemClass}">
+                            <div class="result-item-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                <span style="color: var(--color-text); font-weight:700;">Q${item.index}. ${item.userAnswer ? (item.isCorrect ? '✅ 答對' : '❌ 答錯') : '❓ 未作答'}</span>
+                                <span style="font-size: 0.9rem; font-weight: 500; color: var(--color-text-light);">
+                                    (${item.chapter} - ${item.topic})
                                 </span>
-                            </p>
-                            <p style="font-weight: 600;">正確答案 (${item.correctAnswer}): 
-                                <!-- V11 FIX: 確保正確答案文字是綠色的 -->
-                                <span style="font-weight: 400; color: ${colors.correctColor};">
-                                    ${item.options[item.correctAnswer]}
-                                </span>
-                            </p>
-                            <div class="explanation-text adjustable-text">
-                                <span style="font-weight: 700;">解析:</span> ${item.explanation}
+                            </div>
+                            <p class="question-text adjustable-text">${item.question}</p>
+                            <div class="result-detail adjustable-text">
+                                <p style="font-weight: 600;">您的選擇 (${item.userAnswer || '-'}): 
+                                    <span style="font-weight: 400; color: ${item.userAnswer ? (item.isCorrect ? colors.correctColor : colors.wrongColor) : colors.defaultColor};">
+                                        ${userAnswerText}
+                                    </span>
+                                </p>
+                                <p style="font-weight: 600;">正確答案 (${item.correctAnswer}): 
+                                    <span style="font-weight: 400; color: ${colors.correctColor};">
+                                        ${item.options[item.correctAnswer]}
+                                    </span>
+                                </p>
+                                <div class="explanation-text adjustable-text">
+                                    <span style="font-weight: 700;">解析:</span> ${item.explanation}
+                                </div>
                             </div>
                         </div>
-                    </div>
-                `;
-                }
-                ).join('');
+                    `;
+                }).join('');
             }
 
-            // --- IV. 初始化與事件 (Initialization & Events) ---
+            // --- IV. 初始化與確認對話框 ---
 
-            /** 自訂訊息框 (取代 alert) */
             function showMessageBox(message) {
                 const msgBox = document.createElement('div');
                 msgBox.style.cssText = `
-                position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
-                padding: 30px; background: var(--color-container-bg); border-radius: 20px; 
-                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-                z-index: 1000; text-align: center; max-width: 90%; font-family: 'Inter', sans-serif;
-                border: 3px solid var(--color-primary);
-                color: var(--color-text);
-                transition: background-color 0.3s, color 0.3s;
-            `;
+                    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+                    padding: 28px; background: var(--color-container-bg); border-radius: 20px; 
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                    z-index: 1000; text-align: center; max-width: 90%; font-family: 'Inter', sans-serif;
+                    border: 3px solid var(--color-primary);
+                    color: var(--color-text);
+                `;
                 msgBox.innerHTML = `
-                <p style="font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin-bottom: 20px;">${message}</p>
-                <button class="btn btn-primary" onclick="this.parentNode.remove()" style="padding: 10px 20px;">確定</button>
-            `;
+                    <p style="font-size: 1.05rem; font-weight: 600; color: var(--color-text); margin-bottom: 20px;">${message}</p>
+                    <button class="btn btn-primary" onclick="this.parentNode.remove()" style="padding: 10px 24px;">確定</button>
+                `;
                 document.body.appendChild(msgBox);
             }
 
-            /** 設置初始狀態 */
+            function confirmResetProgress() {
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+                    padding: 28px; background: var(--color-container-bg); border-radius: 20px; 
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+                    z-index: 1000; text-align: center; max-width: 90%; font-family: 'Inter', sans-serif;
+                    border: 3px solid var(--color-incorrect);
+                    color: var(--color-text);
+                `;
+                modal.innerHTML = `
+                    <p style="font-size: 1.05rem; font-weight: 700; margin-bottom: 10px;">確定要重置所有訓練進度嗎？</p>
+                    <p style="font-size: 0.9rem; color: var(--color-text-light); margin-bottom: 20px;">此動作會清空所有章節完成度與錯題本紀錄，且無法復原。</p>
+                    <div style="display:flex; gap:12px; justify-content:center;">
+                        <button class="btn" id="cancel-reset-btn" style="padding: 10px 20px;">取消</button>
+                        <button class="btn" id="do-reset-btn" style="padding: 10px 20px; background-color: var(--color-incorrect); border: 1px solid #e89fb0;">確定清空</button>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                document.getElementById('cancel-reset-btn').onclick = () => modal.remove();
+                document.getElementById('do-reset-btn').onclick = () => {
+                    questionStats = {};
+                    saveQuestionStats();
+                    renderChapterFilters();
+                    updateDashboardUI();
+                    modal.remove();
+                    showMessageBox('已清空所有訓練進度與錯題紀錄！');
+                };
+            }
+
             function setupInitialState() {
-                // 1. 載入字體大小設定
+                loadQuestionStats();
+
                 const savedFontSize = localStorage.getItem('fontSize') || 'm';
                 document.getElementById('font-size-select').value = savedFontSize;
                 adjustFontSize(savedFontSize);
 
-                // 2. 載入主題設定
                 const savedTheme = localStorage.getItem('theme') || 'light';
                 if (savedTheme === 'dark') {
                     document.body.classList.add('dark-mode');
                 }
-                // 首次載入或更新按鈕圖示
                 updateButtonColors();
 
-                // 2.5 載入自動切題設定
                 isAutoNextEnabled = localStorage.getItem('autoNextEnabled') === 'true';
                 updateAutoNextButtonUI();
 
-                // 3. 渲染過濾器
                 renderChapterFilters();
+                updateDashboardUI();
             }
 
-            // 頁面載入完成後執行初始化
             window.onload = setupInitialState;
         </script>
     </body>
